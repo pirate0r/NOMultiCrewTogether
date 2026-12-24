@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup><Compile Include="..\src\Crew.cs" /><Compile Include="..\src\LaserSpots.cs" /><Compile Include="..\src\SeatMemory.cs" /><Compile Include="..\src\RequestBudget.cs" /><Compile Include="..\src\KillShares.cs" /><Compile Include="..\src\ViewRules.cs" /><Compile Include="..\src\LensLimits.cs" /><Compile Include="..\src\TapOrHold.cs" /><Compile Include="..\src\Sequence.cs" /><Compile Include="..\src\GunTrigger.cs" /><Compile Include="..\src\Mark.cs" /><Compile Include="..\src\FiringRule.cs" /><Compile Include="..\src\HeardStick.cs" /><Compile Include="..\src\HandOverRule.cs" /><Compile Include="..\src\LoadFall.cs" /></ItemGroup>
+</Project>
