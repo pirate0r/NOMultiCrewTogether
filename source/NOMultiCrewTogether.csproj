@@ -4,7 +4,7 @@
     <TargetFramework>netstandard2.1</TargetFramework>
     <AssemblyName>NOMultiCrewTogether</AssemblyName>
     <RootNamespace>NOMultiCrewTogether</RootNamespace>
-    <Version>0.27.0</Version>
+    <Version>0.27.1</Version>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <DefaultItemExcludes>$(DefaultItemExcludes);tests\**</DefaultItemExcludes>

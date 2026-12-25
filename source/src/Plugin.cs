@@ -10,7 +10,7 @@ namespace NOMultiCrewTogether
     {
         public const string Guid = "nomulticrewtogether";
         public const string Name = "NOMultiCrewTogether";
-        public const string Version = "0.27.0";
+        public const string Version = "0.27.1";
 
         private const float HostCheckInterval = 0.5f;
 

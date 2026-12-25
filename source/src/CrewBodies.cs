@@ -10,8 +10,9 @@ namespace NOMultiCrewTogether
 {
     /// <summary>
     /// Runs on every PC. Who is in which of an aircraft's bodies, by the place the body had when the aircraft spawned, and
-    /// what that looks like: empty seats stay empty, and so does that of a gunner at a door gun, because the game's model of
-    /// the gun has a gunner in it. Only for aircraft a player flies, the AI keeps its crew.
+    /// what that looks like: empty seats stay empty unless this player's options fill them with the game's own crew, and so
+    /// does that of a gunner at a door gun, because the game's model of the gun has a gunner in it. Only for aircraft a
+    /// player flies, the AI keeps its crew.
     /// </summary>
     internal static class CrewBodies
     {
@@ -268,7 +269,7 @@ namespace NOMultiCrewTogether
                 Pilot body = CrewTakeover.OriginalBody(aircraft, place);
                 if (body == null || body.ejected)
                     continue;
-                bool taken = body.dead || (known && place < seating.Players.Length
+                bool taken = OptionsPage.FillSeats.Value || body.dead || (known && place < seating.Players.Length
                     ? seating.Players[place] != 0
                     : ReferenceEquals(body, aircraft.pilots[Crew.PilotSeat])) || IsAi(aircraft, body);
                 uint gun = known && place < seating.Guns.Length ? seating.Guns[place] : 0;

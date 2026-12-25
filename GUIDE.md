@@ -108,6 +108,8 @@ There's a button next to each seat in Manage crew. What it does depends on where
 | In flight, Chicane | Eject | We leave the rotors attached for this one... |
 | In flight, Alkyon | Cut air | "Shh, no tears, only dreams now" |
 
+With **Crew in empty seats** switched on in Options, a seat without a player has an **Eject** button in flight too. It sends out the game's crew member in that seat, one at a time. The seat is gone after that, so nobody can join it. There's no such button on the Chicane and the Alkyon, where everyone leaves together.
+
 ## Playing as copilot or WSO
 
 **You take work off the pilot, and you're the backup if they're lost.** The copilot is always the second seat. The Tarantula has a separate WSO as well. Like every other crew seat, the WSO can run everything except the flight controls.
@@ -250,6 +252,7 @@ The table has the defaults. In the picture, some options have been changed.
 |---|---|---|
 | Your own body, from inside | On | Shows your body when you look down |
 | Crew bodies, from inside | On | Shows the others in their seats |
+| Crew in empty seats | Off | Shows the game's own crew in seats without a player. Only you see them |
 | First person after ejecting or getting out | On | Off: the game's outside view |
 | Flight path marker always visible | Off | Stops it fading near the middle of the HUD |
 | Fewer HUD parts in rear seats | On | From the third seat on, leaves out the flying parts of the HUD, such as speed and altitude, unless you're flying |

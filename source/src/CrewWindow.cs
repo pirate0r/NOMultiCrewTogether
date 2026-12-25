@@ -613,7 +613,12 @@ namespace NOMultiCrewTogether
                 GUILayout.Label("Number", CrewLook.Small);
                 if (GUILayout.Button(Key(crew.Numbers[place]), GUILayout.Width(NumberWidth)))
                     numbering = numbering == place ? -1 : place;
-                if (holder == 0 || holder == me)
+                if (holder == 0 && OptionsPage.FillSeats.Value && CrewExit.CanEjectStandIn(crew, aircraft, place))
+                {
+                    if (Button("Eject"))
+                        CrewClient.Send(CrewAction.EjectStandIn, (uint)place);
+                }
+                else if (holder == 0 || holder == me)
                     GUILayout.Space(ButtonWidth + 4f);
                 else if (Button(remove))
                     CrewClient.Send(CrewAction.Kick, holder);

@@ -18,6 +18,7 @@ One of you flies. The others work the turrets, fire the weapons, run the jammers
 - **Share targets with your crew.** Double tap their seat number to send. They press target select to accept.
 - **Save the aircraft.** If the pilot is killed or ejects, the copilot takes over... seamlessly.
 - **Want to get out?** Individually eject from your own seat, or jump out of the door with a parachute, in optional first person perspective.
+- **Flying alone?** Switch on **Crew in empty seats** in the options and the game's own crew sit in the seats without a player. The pilot can eject each of them in flight.
 - **It's not you, it's them.** Every crew member has an Eject button next to their name. Easier than a text.
 
 ![A Medusa back seat with the map on the big screen](images/medusa-map.jpg)
@@ -71,7 +72,7 @@ These combinations haven't been tested in the game. The table is based on each m
 | WT Mouse Aim | The copilot can't be handed flight controls while mouse aim is on for them or the pilot. If it's switched on while the copilot flies, the controls go back to the pilot. The copilot's stick is hidden in their cockpit meanwhile, though some aircraft may still show it. A copilot can still take over from a lost pilot. | Both turn mouse aim off (F10 by default) before the copilot flies. |
 | NOAutopilot | Nothing is lost, but both mods use Home and End. While its speed hold is on, Home also switches it between Mach and true airspeed, and End toggles its afterburner and airbrake limits. | Change the keys in either mod, or accept and deny in the crew window. |
 | NO_EjectFirstPerson | Its first-person view is used when you eject or get out, and NOMultiCrewTogether's stays off. You start out looking straight ahead and can't switch to the outside view, and head trackers like TrackIR don't move the view. Ejecting itself isn't affected. | To use NOMultiCrewTogether's view, set `Enabled` to `false` in that mod's config, or remove it. The first-person switch in NOMultiCrewTogether's options doesn't change that mod. |
-| visible_copilots | In aircraft with players in them, NOMultiCrewTogether decides which bodies show. You see everyone in a seat. Empty seats stay empty. Only the look is affected. | Nothing needed. You don't need it to see your crew, because NOMultiCrewTogether already shows them. |
+| visible_copilots | In aircraft with players in them, NOMultiCrewTogether decides which bodies show. You see everyone in a seat. Empty seats stay empty, unless you switch on **Crew in empty seats** in NOMultiCrewTogether's options. Only the look is affected. | Nothing needed. You don't need it to see your crew, because NOMultiCrewTogether already shows them. |
 
 **Not compatible: other multicrew mods (Meteez's Multicrew and SimpleWSO).** Only use one crew mod at a time. They control the same turrets, weapons and cockpit camera. NOMultiCrewTogether shows a warning if one of them is also installed, but doesn't switch anything off.
 

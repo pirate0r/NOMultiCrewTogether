@@ -182,7 +182,7 @@ namespace NOMultiCrewTogether
 
     internal static class CrewSerializers
     {
-        public const byte Protocol = 41;
+        public const byte Protocol = 42;
 
         public static void Register()
         {

@@ -28,6 +28,7 @@ namespace NOMultiCrewTogether
         AiPilot, TakePilotSeat, Take, Release, MouseAim,
         TakeOrders, ReleaseOrders,
         DropDrone,
+        EjectStandIn,
     }
 
     /// <summary>What the host does with a request from someone in a crew, before looking at what it asks (Crew.MayAsk).</summary>

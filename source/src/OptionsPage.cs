@@ -8,6 +8,7 @@ namespace NOMultiCrewTogether
     {
         public static ConfigEntry<bool> OwnBody = null!;
         public static ConfigEntry<bool> CrewBody = null!;
+        public static ConfigEntry<bool> FillSeats = null!;
         public static ConfigEntry<bool> EjectInside = null!;
         public static ConfigEntry<bool> KeepFlightPath = null!;
         public static ConfigEntry<bool> FewerRearHud = null!;
@@ -27,6 +28,7 @@ namespace NOMultiCrewTogether
         {
             OwnBody = config.Bind("View", "ShowOwnBody", true, "Show your own body when you look from inside an aircraft.");
             CrewBody = config.Bind("View", "ShowCrewBodies", true, "Show the others' bodies when you look from inside an aircraft with crew seats.");
+            FillSeats = config.Bind("View", "CrewInEmptySeats", false, "Show the game's own crew in seats without a player, in aircraft that players fly. They only sit there, and a player who joins takes their place.");
             EjectInside = config.Bind("View", "FirstPersonEject", true, "Stay in first person after getting out of an aircraft. Off: the game's outside view.");
             KeepFlightPath = config.Bind("View", "KeepFlightPathMarker", false, "Keep the flight path marker on the HUD when it gets near the middle. Off: it fades out there, as the game does. Works in every aircraft.");
             FewerRearHud = config.Bind("View", "FewerHudPartsInRearSeats", true, "From the third seat on, without the flying: the HUD's flying parts (pitch ladder, speed, altitude, climb, angle of attack, Mach, G, throttle, fuel, nozzles, hover, gear, autopilot) are left out. Targets, weapons, warnings, countermeasures, compass, clocks and systems stay. Off: the whole HUD in every seat.");
@@ -54,6 +56,7 @@ namespace NOMultiCrewTogether
             }
             OwnBody.SettingChanged += (_, _) => CrewBodies.Refresh();
             CrewBody.SettingChanged += (_, _) => CrewBodies.Refresh();
+            FillSeats.SettingChanged += (_, _) => CrewBodies.Refresh();
         }
 
         public static void Contents()
@@ -61,6 +64,7 @@ namespace NOMultiCrewTogether
             GUILayout.Label("Only for what you see yourself", CrewLook.Heading);
             Switch("Your own body, from inside", OwnBody);
             Switch("Crew bodies, from inside", CrewBody);
+            Switch("Crew in empty seats", FillSeats);
             Switch("First person after ejecting or getting out", EjectInside);
             Switch("Flight path marker always visible", KeepFlightPath);
             Switch("Fewer HUD parts in rear seats", FewerRearHud);

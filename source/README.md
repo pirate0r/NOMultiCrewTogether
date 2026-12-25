@@ -1,6 +1,6 @@
 # NOMultiCrewTogether source
 
-The code of the mod, as built for version 0.27.0.
+The code of the mod, as built for version 0.27.1.
 
 To build it you need the .NET SDK and a copy of Nuclear Option with BepInEx 5 installed. Point `GameDir` at the game's folder:
 

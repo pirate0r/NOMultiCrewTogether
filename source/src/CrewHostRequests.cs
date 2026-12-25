@@ -45,6 +45,7 @@ namespace NOMultiCrewTogether
                 case CrewAction.Leave:
                 case CrewAction.Eject:
                 case CrewAction.Kick:
+                case CrewAction.EjectStandIn:
                 case CrewAction.Approve:
                 case CrewAction.Deny:
                 case CrewAction.Invite:
@@ -171,6 +172,10 @@ namespace NOMultiCrewTogether
                 // numbers and the laser's spots. Not themselves.
                 case CrewAction.Kick when from.Leads && crew.IsCrew(request.Value) && request.Value != id:
                     CrewExit.Kick(crew, aircraft, request.Value);
+                    break;
+
+                case CrewAction.EjectStandIn when from.Leads && CrewExit.CanEjectStandIn(crew, aircraft, (int)request.Value):
+                    CrewExit.EjectStandIn(crew, aircraft, (int)request.Value);
                     break;
 
                 case CrewAction.Approve when from.IsPilot:

@@ -35,6 +35,9 @@ namespace NOMultiCrewTogether
         /// <summary>Players on their way out, so nothing starts twice.</summary>
         private static readonly HashSet<uint> Going = new HashSet<uint>();
 
+        /// <summary>Bodies without a player on their way out, so nothing starts twice.</summary>
+        private static readonly HashSet<Pilot> StandInsGoing = new HashSet<Pilot>();
+
         /// <summary>Aircraft whose capsule was launched. It outlasts the aircraft, with everyone in it.</summary>
         private static readonly HashSet<uint> Capsules = new HashSet<uint>();
 
@@ -50,6 +53,7 @@ namespace NOMultiCrewTogether
         public static void Clear()
         {
             Going.Clear();
+            StandInsGoing.Clear();
             Capsules.Clear();
         }
 
@@ -107,6 +111,37 @@ namespace NOMultiCrewTogether
                 CrewHost.Tell(id, CrewNotice.Removed);
                 Start(crew, id, GoAlone(crew, aircraft, id));
             }
+        }
+
+        /// <summary>
+        /// Whether the body in a seat without a player can be sent out on its own: in the air, and where people leave one
+        /// at a time.
+        /// </summary>
+        public static bool CanEjectStandIn(Crew crew, Aircraft aircraft, int seat) =>
+            seat > Crew.PilotSeat && seat < crew.Seats.Length && crew.Seats[seat] == 0 && !crew.EveryoneOut
+            && CrewRules.SeatOffered(aircraft, seat) && CrewBodies.PlayerIn(aircraft, aircraft.pilots[seat]) == 0
+            && How(aircraft) != Exit.Together && !CrewRules.OnGround(aircraft);
+
+        /// <summary>The pilot wants the body in a seat without a player out. The game's own ejection, after the canopy or door.</summary>
+        public static void EjectStandIn(Crew crew, Aircraft aircraft, int seat)
+        {
+            if (StandInsGoing.Add(aircraft.pilots[seat]))
+                Plugin.Instance.StartCoroutine(StandInGoes(crew, aircraft, seat, aircraft.pilots[seat]));
+        }
+
+        private static IEnumerator StandInGoes(Crew crew, Aircraft aircraft, int seat, Pilot body)
+        {
+            if (How(aircraft) == Exit.Seat)
+            {
+                CrewTakeover.LoseCanopy(aircraft);
+                yield return new WaitForSeconds(CrewTakeover.CanopyTime);
+            }
+            StandInsGoing.Remove(body);
+            // Someone may have moved into the seat meanwhile, or taken the pilot's.
+            if (aircraft == null || aircraft.disabled || !ReferenceEquals(aircraft.pilots[seat], body) || !CanEjectStandIn(crew, aircraft, seat))
+                yield break;
+            CrewScreens.Try("door", () => CrewDoors.Open(aircraft, seat));
+            CrewScreens.Try("ejection", () => aircraft.SpawnEjectingPilot(new PilotIndex(seat)));
         }
 
         private static void Start(Crew crew, uint id, IEnumerator way)
