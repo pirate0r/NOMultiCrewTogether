@@ -104,3 +104,7 @@ Look under Keys in the crew window for a clash.
 - the aircraft, your seat, and whether you were the host
 - what you expected and what happened
 - `BepInEx/LogOutput.log`, from the host as well if you can get it
+
+## License
+
+© 2026 Pirate0r. Free to use, change and share for non-commercial purposes under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). Ask me first for anything commercial. Nuclear Option and everything from it shown here belong to Shockfront Studios.
